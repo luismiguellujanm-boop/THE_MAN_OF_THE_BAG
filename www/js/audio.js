@@ -20,6 +20,8 @@
     me_encojo: ["16_me_encojo", "~puf"], paracaidas: ["17_abro_paracaidas", "~pop"], caida: ["18_aaah_caida", "grito_extra"],
     se_acercan: ["20_se_acercan_las_cabras", "06_aaah_las_cabras"], doble_salto: ["21_doble_salto", null],
     cabra_loca: ["22_cabra_loca", "~beee"], bomba: ["23_bomba_apestosa", null], nivel: ["24_nivel_superado", "~tada"],
+    tuto_camina: ["25_camina", "~pop"], tuto_rompe: ["26_rompe", "~pop"], tuto_pon: ["27_pon_un_bloque", "~pop"],
+    tuto_vuela: ["28_vuela", "~pop"], tuto_listo: ["29_a_construir", null],
   };
   const OPCIONALES = Object.values(VOCES).map((v) => v[0]).filter((f) => !FILES.includes(f));
 

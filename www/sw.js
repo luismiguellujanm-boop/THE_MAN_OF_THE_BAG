@@ -1,6 +1,6 @@
 // Service worker: guarda el juego para que funcione sin internet.
 // IMPORTANTE: al publicar cambios, sube el número de VERSION para que los jugadores reciban la actualización.
-const VERSION = "tmb-v2.0.0";
+const VERSION = "tmb-v2.1.2";
 const ARCHIVOS = [
   "./",
   "css/style.css",
@@ -48,6 +48,8 @@ const ARCHIVOS = [
   "js/escape.js",
   "js/gfx.js",
   "js/main.js",
+  "js/mundo.js",
+  "js/mundo_motor.js",
   "js/vivo.js",
   "manifest.webmanifest",
   "sfx/01_hola.mp3",

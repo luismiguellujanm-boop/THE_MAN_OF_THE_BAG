@@ -33,7 +33,7 @@
     if (!game) setMode(name === "carrera" ? "v" : "h");
     ui.innerHTML = SCR[name](p);
     if (AFTER[name]) AFTER[name](p);
-    if (["suite", "mapa", "nivel", "vestidor", "premios", "vitrina", "ranking", "vivo", "apodo"].includes(name)) Sfx.music("menu");
+    if (["suite", "mapa", "nivel", "vestidor", "premios", "vitrina", "ranking", "vivo", "apodo", "mundos"].includes(name)) Sfx.music("menu");
   }
   function overlay(html) { over.innerHTML = html || ""; }
   document.addEventListener("click", (e) => {
@@ -69,8 +69,9 @@
       <div class="cards">
         <button class="card c-go" data-a="go" data-to="mapa"><span class="em">🐐</span><b>ESCAPE DE LAS CABRAS</b><small>50 niveles · en vivo</small></button>
         <button class="card c-go2" data-a="carrera"><span class="em">🧪</span><b>CARRERA TÓXICA</b><small>¡Nuevo!</small></button>
-        <button class="card c-soon" data-a="pronto" data-n="Raise The Man of the Bag"><span class="em">🍼</span><b>RAISE TMB</b><small>Muy pronto</small></button>
-        <button class="card c-soon" data-a="pronto" data-n="Música de TMB"><span class="em">🎹</span><b>MÚSICA DE TMB</b><small>Muy pronto</small></button>
+        <button class="card c-mundo wide" data-a="go" data-to="mundos"><span class="em">⛏️</span><span><b>TMB CRAFT</b><small>Construye tu mundo de bloques · ¡Nuevo!</small></span></button>
+        <button class="card c-soon short" data-a="pronto" data-n="Raise The Man of the Bag"><span class="em">🍼</span><b>RAISE TMB</b><small>Muy pronto</small></button>
+        <button class="card c-soon short" data-a="pronto" data-n="Música de TMB"><span class="em">🎹</span><b>MÚSICA DE TMB</b><small>Muy pronto</small></button>
       </div>
       <div class="dock">
         <button class="btn b-blue" data-a="go" data-to="vestidor">🎽 Vestidor</button>
@@ -158,6 +159,13 @@
           <p class="tiny">Se usa en todos los juegos de la suite</p></div>
         <div class="vest-right"><div class="dtabs">${tabs}</div><div class="items">${items}</div><p class="msg" id="v-msg"></p></div></div></div>`;
     },
+
+    mundos: () => `<div class="scr bg-mundo">${back("suite")}${top()}
+      <h1 class="title" style="margin-top:84px">⛏️ TMB CRAFT</h1>
+      <p class="hint" style="margin:4px 0 14px">Modo creativo · bloques infinitos · vuela y construye</p>
+      <div class="mlist" id="mlist"><p class="msg">Cargando mundos…</p></div>
+      <div class="mnew"><input id="i-mundo" maxlength="20" placeholder="Nombre del mundo" value="Mi mundo">
+        <button class="btn b-green" data-a="mundoNuevo">＋ CREAR MUNDO</button></div></div>`,
 
     premios: () => {
       const c = Prog.cofre(), m = Prog.misiones();
@@ -253,7 +261,16 @@
     vestidor: () => preview(runPose, 1.6, 400),
     carrera: () => preview("fall", 1.4, 370),
     ranking: (p) => cargarRanking(p.b),
+    mundos: () => listarMundos(),
   };
+
+  async function listarMundos() {
+    const L = await Mundo.lista(), el = $("mlist"); if (!el) return;
+    const f = (t) => { const d = new Date(t); return `${d.getDate()}/${d.getMonth() + 1} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+    el.innerHTML = L.length ? L.map((m) => `<div class="mrow"><span class="em">🌍</span><div class="grow"><b>${esc(m.nombre)}</b><small>Día ${m.dia || 1} · ${f(m.editado)}</small></div>
+      <button class="btn b-green" data-a="mundoJugar" data-id="${m.id}">▶ JUGAR</button><button class="ibtn" data-a="mundoBorrar" data-id="${m.id}" data-n="${esc(m.nombre)}">🗑</button></div>`).join("")
+      : `<p class="hint">Aún no tienes mundos. ¡Crea el primero! 👇</p>`;
+  }
 
   // ---------- acciones ----------
   const PAL1 = ["Bolsa", "Toxi", "Cabra", "Rayo", "Gota", "Mutante", "Eructo", "Papel", "Turbo", "Súper"];
@@ -277,6 +294,20 @@
       show(d.to, {});
     },
     pronto: (d) => toast(`¡${d.n} llega muy pronto!`),
+    async mundoNuevo() {
+      if (!Mundo.soportado()) return toast("Este equipo no puede abrir TMB Craft (falta WebGL2)");
+      const n = ($("i-mundo").value || "").trim().replace(/[<>&"]/g, "").slice(0, 20) || "Mi mundo";
+      const r = await Mundo.crear(n); ACT.mundoJugar({ id: r.id });
+    },
+    async mundoJugar(d) {
+      if (!Mundo.soportado()) return toast("Este equipo no puede abrir TMB Craft (falta WebGL2)");
+      Sfx.fx("tada"); Prog.ev && Prog.ev("mundo", 1);
+      try { await Mundo.abrir(d.id, () => show("mundos")); } catch (e) { console.error(e); toast("No se pudo abrir el mundo"); show("mundos"); }
+    },
+    mundoBorrar: (d) => overlay(`<div class="scr dim"><div class="panel center"><h2 class="title t-mid">¿BORRAR “${esc(d.n)}”?</h2>
+      <p class="hint">Se perderá todo lo que construiste.</p><div class="row" style="margin-top:16px;justify-content:center;gap:14px">
+      <button class="btn b-gray" data-a="cerrarOv">NO</button><button class="btn b-red" data-a="mundoBorrarOk" data-id="${d.id}">SÍ, BORRAR</button></div></div></div>`),
+    async mundoBorrarOk(d) { await Mundo.borrar(d.id); overlay(""); show("mundos"); },
     apodo: () => show("apodo"),
     dado: () => { $("i-apodo").value = pick(PAL1) + pick(PAL2) + Math.floor(Math.random() * 90 + 10); $("apodo-msg").textContent = ""; },
     async apodoOk() {
@@ -294,7 +325,7 @@
       <button class="btn b-blue" data-a="sonidos">🔊 Sonidos: ${Sfx.sfxOn ? "SÍ" : "NO"}</button>
       <button class="btn b-purple" data-a="cerrarOv" data-then="apodo">👤 Cambiar apodo</button>
       <button class="btn b-yellow" data-a="tutorial">✋ Ver tutoriales otra vez</button>
-      <button class="btn b-gray" data-a="cerrarOv">LISTO</button></div><p class="tiny">Versión 2.0</p></div></div>`),
+      <button class="btn b-gray" data-a="cerrarOv">LISTO</button></div><p class="tiny">Versión 2.1</p></div></div>`),
     musica: () => { Sfx.setMusic(!Sfx.musicOn); ACT.ajustes(); },
     sonidos: () => { Sfx.setSfx(!Sfx.sfxOn); ACT.ajustes(); },
     tutorial: () => { Store.set("tut_escape", false); Store.set("tut_carrera", false); Store.set("hint_doble", false); toast("Los tutoriales saldrán otra vez"); },

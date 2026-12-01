@@ -1,6 +1,24 @@
-# The Man of the Bag · Juegos (versión 2.0)
+# The Man of the Bag · Juegos (versión 2.1.2)
 
 Suite de juegos del canal de YouTube **@the_man_of_the_bag**. Funciona en el navegador (PC con teclado, celular con gestos) y se instala como app (PWA).
+
+## Novedades de la versión 2.1: TMB Craft (modo creativo)
+
+Juego de bloques propio dentro de la suite (tarjeta **TMB CRAFT**). No usa Minecraft ni Luanti: está hecho desde cero con WebGL2.
+- **Mundo infinito** generado con una semilla: colinas, montañas, bosques, playas de arena, nubes y el **Lago tóxico**.
+- **La fábrica Radiación Feliz** cerca del inicio, con su chimenea y barriles tóxicos.
+- **23 bloques:** pasto, tierra, piedra, arena, tronco, hojas, bloque tóxico (brilla), metal, barril, bolsa, tablones, ladrillo, nube, vidrio verde y 7 lanas de colores.
+- **TMB en bloques** con el estilo del creador y lo que tenga puesto en el **vestidor** (color de bolsa, gorra, casco, corona, audífonos, capa, mochila, tanque).
+- **Pico tóxico** en la mano de TMB (mango de madera y cabeza verde): se mueve cada vez que rompe un bloque y también se ve en primera persona.
+- Romper y poner bloques, **volar**, cámara en tercera o primera persona, **día y noche** (un día dura 10 minutos).
+- **Varios mundos guardados** en el equipo (crear, continuar y borrar). Se guarda solo cada pocos segundos y al salir.
+- **Aparece siempre en tierra firme:** al crear un mundo, TMB nace sobre pasto, lejos del lago, de la fábrica y sin árboles encima.
+- **Nadar en el líquido tóxico:** se hunde despacio, Saltar lo hace subir y la pantalla se pone verde cuando la cámara está sumergida.
+- **Calidad:** en Pausa se elige Automática, Baja, Media o Alta. En Automática, si el equipo va lento, el juego baja solo la distancia de visión.
+- **Tutorial la primera vez:** íconos grandes con una o dos palabras (Camina, Rompe, Pon un bloque, Vuela). Se repite con el botón VER AYUDA de la Pausa.
+- **Celular:** la barra de bloques va abajo, entre el joystick y los botones, y se achica según el ancho de la pantalla.
+- Avisos al descubrir lugares: "Llegaste a: Radiación Feliz", "Descubriste: Lago tóxico", "¡Sobre las nubes!".
+- Siguientes versiones: **V2 supervivencia** (vida, hambre, herramientas, cabras) y **V3 en línea** (mundos por código, chat con filtros, silenciar y expulsar).
 
 ## Novedades de la versión 2.0
 
@@ -40,14 +58,29 @@ Suite de juegos del canal de YouTube **@the_man_of_the_bag**. Funciona en el nav
 | Carrera tóxica: paracaídas | Espacio o ↑ | Tocar |
 | Pausa | P o Esc | Botón ⏸ |
 
+**TMB Craft**
+
+| Acción | Teclado y mouse | Celular |
+|---|---|---|
+| Caminar | W A S D o flechas | Joystick (mitad izquierda) |
+| Mirar | Mover el mouse (clic para capturarlo) | Arrastrar en la mitad derecha |
+| Romper / poner bloque | Clic izquierdo / clic derecho (mantener para repetir) | Botones ⛏ y 🧱 |
+| Saltar | Espacio | Botón Saltar (salta solo los escalones) |
+| Volar / dejar de volar | Espacio dos veces o F | Saltar dos veces o botón ✈️ |
+| Subir / bajar volando | Espacio / Shift | Subir / Bajar |
+| Elegir bloque | 1–9 o rueda del mouse | Tocar la casilla |
+| Todos los bloques | E | Botón ⋯ |
+| Cámara 1.ª / 3.ª persona | V | Botón 👁 |
+| Pausa / guardar y salir | Esc | Botón ⏸ |
+
 ## Publicar la actualización (GitHub)
 
-1. **Supabase:** en el **SQL Editor**, ejecuta `supabase/02_niveles.sql`. El `01` ya lo tienes.
+1. **Supabase:** no hay nada nuevo que ejecutar en esta versión (el `01` y el `02` ya los tienes).
 2. **Supabase Realtime** (para la carrera en vivo): en **Project Settings → Realtime**, revisa que estén permitidos los canales públicos. No debe estar activado "Private channels only".
 3. **GitHub:** en tu repositorio, ve a **Add file → Upload files** y arrastra **el contenido** de esta carpeta (`www`, `supabase`, `fuentes` y `LEEME.md`). Son menos de 100 archivos. Luego presiona **Commit changes**.
 4. La publicación se hace sola. Revisa en **Actions** que salga ✅.
 
-Los jugadores reciben la versión nueva al volver a abrir el juego, porque el service worker ya tiene `VERSION = "tmb-v2.0.0"`.
+Los jugadores reciben la versión nueva al volver a abrir el juego, porque el service worker ya tiene `VERSION = "tmb-v2.1.2"`.
 
 ## Cuando hagas cambios
 
@@ -80,6 +113,18 @@ Pon cada archivo en `www/sfx/` con estos nombres y el juego los usa solo. Mientr
 
 Después de agregarlos, ejecuta `generar_sw.py` y sube la `VERSION`.
 
+### Voces del tutorial de TMB Craft (próxima actualización)
+
+Mientras no existan, suena un efecto. Se guardan en `www/sfx/` con estos nombres:
+
+| Archivo | Frase sugerida |
+|---|---|
+| `25_camina.mp3` | "¡Camina!" |
+| `26_rompe.mp3` | "¡Rompe ese bloque!" |
+| `27_pon_un_bloque.mp3` | "¡Ahora pon un bloque!" |
+| `28_vuela.mp3` | "¡A volar!" |
+| `29_a_construir.mp3` | "¡A construir!" |
+
 ## Probar la carrera en vivo sin internet
 
 Abre el juego con `?local=1` al final de la dirección, en dos pestañas del mismo navegador.
@@ -94,3 +139,9 @@ Abre el juego con `?local=1` al final de la dirección, en dos pestañas del mis
 ## Todavía guardado en el teléfono (no en la nube)
 
 El progreso de niveles, las gotas, los diamantes, el vestidor y las medallas se guardan en el dispositivo. Si se borran los datos del navegador, se pierden. Los récords del ranking sí quedan en Supabase.
+
+## TMB Craft: archivos
+
+- `www/js/mundo_motor.js`: bloques, generación del terreno, la fábrica, el lago y las mallas.
+- `www/js/mundo.js`: TMB en bloques, cámara, controles, interfaz y guardado (IndexedDB, en el equipo).
+- Necesita un navegador con **WebGL2** (Chrome, Edge, Firefox y Safari actuales). Si el equipo no lo tiene, el juego lo avisa.

@@ -168,3 +168,85 @@ input.inp.apodo { text-transform: none; width: 100%; }
 #rotar.v .phone { animation-name: girarv; }
 @keyframes girar { 0%, 20% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
 @keyframes girarv { 0%, 20% { transform: rotate(-90deg); } 60%, 100% { transform: rotate(0); } }
+
+/* Suite: tarjeta Mundo TMB */
+.cards { grid-auto-rows: auto; gap: 16px; top: 164px; }
+.cards .card { height: 118px; }
+.cards .card.wide { grid-column: span 2; height: 100px; flex-direction: row; gap: 18px; }
+.card.wide > span:last-child { display: flex; flex-direction: column; align-items: flex-start; }
+.cards .card.short { height: 64px; flex-direction: row; gap: 10px; }
+.card.short .em { font-size: 30px; } .card.short b { font-size: 19px; } .card.short small { display: none; }
+.c-mundo { background: linear-gradient(90deg, #7dd3ff, #6FCF4A 55%, #9A6B3F); }
+.bg-mundo { background: linear-gradient(#8fd1ff 0%, #bfe8ff 55%, #6FCF4A 55%, #6FCF4A 62%, #9A6B3F 62%); text-align: center; }
+.bg-mundo .title { text-shadow: 0 4px 0 #111; } .bg-mundo .hint { color: #111; font-weight: 800; }
+.mlist { width: 760px; margin: 0 auto; max-height: 330px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.mrow { display: flex; align-items: center; gap: 14px; background: #fff; color: #111; border: 4px solid #111; border-radius: 20px; padding: 10px 14px; text-align: left; }
+.mrow .em { font-size: 38px; } .mrow b { font-size: 24px; display: block; } .mrow small { font-size: 16px; font-weight: 700; color: #555; }
+.mrow .btn { font-size: 20px; padding: 8px 16px; } .mrow .ibtn { position: static; }
+.mnew { position: absolute; left: 0; right: 0; bottom: 34px; display: flex; gap: 12px; justify-content: center; }
+.mnew input { font: inherit; font-size: 24px; font-weight: 800; padding: 10px 16px; border: 4px solid #111; border-radius: 16px; width: 320px; }
+
+/* Mundo TMB (pantalla completa) */
+#mundo { position: fixed; inset: 0; z-index: 50; display: none; background: #000; font-family: inherit; color: #fff; user-select: none; -webkit-user-select: none; touch-action: none; }
+#mcv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.m-top { position: absolute; left: 12px; top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+.m-chip { background: rgba(0,0,0,.55); border: 3px solid #111; border-radius: 14px; padding: 5px 12px; font-weight: 900; font-size: 16px; }
+.m-modo { background: #ffd400; color: #111; }
+.m-topr { position: absolute; right: 12px; top: 10px; display: flex; gap: 8px; }
+.m-ib { font-size: 22px; width: 48px; height: 48px; border-radius: 14px; border: 3px solid #111; background: rgba(255,255,255,.88); cursor: pointer; }
+.m-ib.on { background: #7dff3a; }
+.m-cross { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; pointer-events: none; }
+.m-cross::before, .m-cross::after { content: ""; position: absolute; background: #fff; box-shadow: 0 0 0 1.5px #111; }
+.m-cross::before { left: 10px; top: 0; width: 3px; height: 22px; } .m-cross::after { top: 10px; left: 0; height: 3px; width: 22px; }
+.m-hot { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 4px; background: rgba(0,0,0,.45); padding: 5px; border-radius: 14px; border: 3px solid #111; }
+.m-slot { position: relative; width: 52px; height: 52px; border-radius: 10px; border: 3px solid transparent; background: rgba(255,255,255,.18); padding: 2px; cursor: pointer; color: #fff; font-size: 22px; font-weight: 900; }
+.m-slot img { width: 100%; height: 100%; } .m-slot span { position: absolute; left: 3px; top: 0; font-size: 12px; text-shadow: 0 1px 0 #000; }
+.m-slot.on { border-color: #ffd400; background: rgba(255,212,0,.35); transform: translateY(-3px); }
+.m-name { position: absolute; left: 50%; bottom: 82px; transform: translateX(-50%); font-weight: 900; font-size: 20px; text-shadow: 0 2px 0 #111; opacity: 0; pointer-events: none; }
+.m-name.on { animation: mname 1.8s; } @keyframes mname { 0%,70% { opacity: 1 } 100% { opacity: 0 } }
+.m-toast { position: absolute; left: 50%; top: 70px; transform: translate(-50%, -20px); background: #ffd400; color: #111; border: 4px solid #111; border-radius: 18px; padding: 10px 22px; font-weight: 900; font-size: 22px; opacity: 0; transition: .3s; pointer-events: none; white-space: nowrap; }
+.m-toast.on { opacity: 1; transform: translate(-50%, 0); }
+.m-ov { position: absolute; inset: 0; background: rgba(10,5,30,.6); display: none; align-items: center; justify-content: center; }
+.m-ov.on { display: flex; }
+.m-panel { width: min(92vw, 760px); box-sizing: border-box; background: #2b145a; border: 5px solid #111; border-radius: 26px; padding: 22px 26px; text-align: center; max-width: min(92vw, 760px); max-height: 90vh; overflow-y: auto; box-shadow: 0 8px 0 #111; }
+.m-panel h2 { font-size: 34px; margin: 0 0 6px; text-shadow: 0 3px 0 #111; } .m-panel p { font-size: 16px; font-weight: 700; opacity: .9; margin: 0 0 14px; }
+.m-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.m-it { background: rgba(255,255,255,.12); border: 3px solid #111; border-radius: 14px; padding: 6px 2px; color: #fff; cursor: pointer; font: inherit; }
+.m-it img { width: 50px; height: 50px; display: block; margin: 0 auto 2px; } .m-it span { font-size: 12px; font-weight: 800; }
+.m-btn { font: inherit; font-weight: 900; font-size: 22px; padding: 10px 24px; margin: 6px; border: 4px solid #111; border-radius: 16px; background: #b9b4c9; color: #111; cursor: pointer; box-shadow: 0 5px 0 #111; }
+.m-btn.g { background: #2ee66b; }
+.m-touch { display: none; }
+#mundo.tactil .m-touch { display: block; }
+/* celular: barra de bloques abajo, entre el joystick y los botones, del tamaño que quepa */
+#mundo.tactil .m-hot { bottom: 6px; padding: 3px; gap: 3px; border-width: 2px; }
+#mundo.tactil .m-slot { --t: clamp(30px, calc((100vw - 430px) / 10.6), 46px); width: var(--t); height: var(--t); border-width: 2px; padding: 1px; font-size: 16px; }
+#mundo.tactil .m-slot span { font-size: 9px; }
+#mundo.tactil .m-name { bottom: 64px; font-size: 16px; }
+#mundo.tactil #m-alt { display: none; }
+#mundo.tactil .m-chip { font-size: 13px; padding: 3px 9px; border-width: 2px; }
+#mundo.tactil .m-ib { width: 42px; height: 42px; font-size: 19px; }
+#mundo.tactil .m-b { width: 70px; height: 70px; font-size: 24px; }
+#mundo.tactil .m-btns { grid-template-columns: repeat(2, 70px); gap: 8px; right: 12px; bottom: 12px; }
+@media (max-width: 560px) { #mundo.tactil .m-hot { bottom: auto; top: 54px; } #mundo.tactil .m-name { bottom: auto; top: 104px; } }
+.m-joy { position: absolute; width: 140px; height: 140px; border-radius: 50%; background: rgba(255,255,255,.18); border: 3px solid rgba(0,0,0,.5); left: 40px; bottom: 40px; opacity: .55; pointer-events: none; }
+.m-joy.on { opacity: 1; bottom: auto; }
+.m-knob { position: absolute; left: 40px; top: 40px; width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,.85); border: 3px solid #111; }
+.m-btns { position: absolute; right: 18px; bottom: 18px; display: grid; grid-template-columns: repeat(2, 78px); gap: 10px; }
+.m-b { width: 78px; height: 78px; border-radius: 50%; border: 4px solid #111; background: rgba(255,255,255,.85); font-size: 28px; line-height: 1; color: #111; display: flex; flex-direction: column; align-items: center; justify-content: center; touch-action: none; }
+.m-b small { font-size: 11px; font-weight: 900; } .m-b:active { background: #ffd400; }
+
+/* TMB Craft: bajo el líquido tóxico, tutorial y calidad */
+.m-agua { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(125,255,58,.28), rgba(40,140,20,.62)); opacity: 0; transition: opacity .25s; }
+.m-agua.on { opacity: 1; animation: magua 2.4s ease-in-out infinite; }
+@keyframes magua { 50% { filter: hue-rotate(12deg) brightness(1.08); } }
+.m-tuto { position: absolute; left: 50%; top: 22%; transform: translate(-50%, -10px) scale(.9); display: flex; flex-direction: column; align-items: center; gap: 4px; opacity: 0; pointer-events: none; transition: .3s; }
+.m-tuto.on { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.m-tic { font-size: 64px; filter: drop-shadow(0 4px 0 #111); animation: mtic 1s ease-in-out infinite; }
+@keyframes mtic { 50% { transform: translateY(-8px) rotate(-6deg); } }
+.m-ttx { background: #ffd400; color: #111; font-weight: 900; font-size: 22px; padding: 6px 18px; border: 4px solid #111; border-radius: 16px; white-space: nowrap; }
+.m-tdots { display: flex; gap: 6px; margin-top: 4px; } .m-tdots i { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.5); border: 2px solid #111; }
+.m-tdots i.on { background: #ffd400; } .m-tdots i.ok { background: #2ee66b; }
+#mundo.tactil .m-tic { font-size: 48px; } #mundo.tactil .m-ttx { font-size: 18px; }
+.m-cal { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin: 0 0 12px; font-weight: 900; }
+.m-cb { font: inherit; font-weight: 800; font-size: 15px; padding: 6px 12px; border: 3px solid #111; border-radius: 12px; background: #b9b4c9; color: #111; cursor: pointer; }
+.m-cb.on { background: #ffd400; }
